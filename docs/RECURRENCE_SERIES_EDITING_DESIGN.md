@@ -105,6 +105,14 @@ The v0.1.7.3.3.1 correctness patch supersedes the earlier no-migration decision.
 
 B uses the edited split occurrence as its recurrence anchor, retains the root `series_id` and direct parent link, and inherits A's recurrence rule, all-day value, and finite `recurrence_until`. This slice permits only title, description, starts_at, and ends_at changes; recurrence-rule, all-day, cancellation, and frequency changes remain out of scope.
 
+### 2026-12-06 approved narrow cross-date extension (local only)
+
+User-approved implementation extends the same split RPC only for all-day weekly interval 2 with exactly one weekday, no cutoff and no later independent lineage segment. For example, selected 11/23 and following 12/7, 12/21 become 11/30, 12/14, 12/28. The original scheduled key still closes the old segment; prior history remains immutable. The child derives its one weekday from the new source-zone date and retains the interval, timezone, all-day, audience and Reminder settings.
+
+Future exception keys move by the calendar-date delta; explicit override starts/ends move by that delta in the source timezone, preserving relative local offsets and content, including missing fields and null ends. Selected override absorption and deleted-target rejection remain unchanged. Invalid mapping, nonexistent destination local time, historical/display overlap, collisions, unsupported rules, finite cutoffs or later independent segments reject atomically. The new branch conservatively rejects baseline absolute duration or local-date span >=13 days, and override local-date spans >=13 days, to keep adjacent-slot collision checks safe; the previous same-day branch is unchanged. Existing projection uses absolute baseline duration, including DST, for historical/new-instance overlap checks.
+
+The frontend moves a nonempty end date with the start by source-zone calendar days, preserves an empty end, and explains the supported scope. No table, RLS, ACL or Reminder-ledger change is required. The initial approval covered local implementation and isolated tests only. Later on 2026-12-06 the user explicitly authorized the precise Production function patch and paired frontend Git/Vercel release, with real-device acceptance after deployment. Production alignment and guarded function postflight have passed; actual frontend deployment evidence and pending device acceptance are tracked in TESTING and the release receipt. See TESTING's 2026-12-06 implementation record; the older same-date restriction described above remains historical evidence.
+
 ### Delete this and following
 
 No child is created. In one transaction, validate the selected scheduled occurrence, set the source `recurrence_until` to its scheduled instant, count-confirm and delete exceptions on that source with keys at or after the cutoff, and return the updated source. Earlier history stays intact.

@@ -50,7 +50,8 @@ test('split child inherits the source event canonical timezone', () => {
   );
 
   assert.match(splitFunction, /recurrence_rule, reminder_kind, time_zone, series_id/);
-  assert.match(splitFunction, /source_event[.]recurrence_rule, source_event[.]reminder_kind, source_event[.]time_zone/);
+  assert.match(splitFunction, /new_rule := source_event[.]recurrence_rule/);
+  assert.match(splitFunction, /new_rule, source_event[.]reminder_kind, source_event[.]time_zone/);
 });
 
 test('Slice 3 extends ledger identity and adds a separate hardened recurring claim', () => {

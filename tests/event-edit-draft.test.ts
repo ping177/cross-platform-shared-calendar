@@ -74,3 +74,29 @@ test('hydrates a recurring occurrence draft from its display values without chan
   assert.deepEqual(sourceEvent.recurrence_rule, sourceRule);
   assert.deepEqual(draft.recurrence, { frequency: 'weekly', interval: 1, days_of_week: [6], day_of_month: 18, month: 7, day: 18 });
 });
+
+test('moves the whole all-day fortnight draft by source-zone calendar days, retaining a null end', async () => {
+  const { moveRecurringAllDayDraftStart } = await import('../src/lib/event-edit-draft.ts');
+  const event = { ...sourceEvent, all_day: true, recurrence_rule: { version: 1 as const, frequency: 'weekly' as const, interval: 2, days_of_week: [1], time_zone: 'Asia/Shanghai' } };
+  const target = eventEditTargetForOccurrence({ occurrence_id: 'event-1:2026-11-23', occurrence_date: '2026-11-23', source_event_id: event.id, source_event: event, title: 'A', description: null, all_day: true, occurrence_starts_at: '2026-11-22T16:00:00Z', occurrence_ends_at: null });
+  const local = (s: string) => toDateInputValue(new Date(s));
+  const draft = { ...sourceDraft, allDay: true, startsAt: local('2026-11-23T00:00:00+08:00'), endsAt: local('2026-11-25T00:00:00+08:00') };
+  const moved = moveRecurringAllDayDraftStart(target, draft, local('2026-11-30T00:00:00+08:00'));
+  assert.equal(moved.endsAt, local('2026-12-02T00:00:00+08:00'));
+  assert.equal(moved.allDay, true);
+  assert.deepEqual(moved.recurrence, draft.recurrence);
+  assert.equal(moveRecurringAllDayDraftStart(target, { ...draft, endsAt: '' }, moved.startsAt).endsAt, '');
+  assert.equal(moveRecurringAllDayDraftStart(target, { ...draft, allDay: false }, moved.startsAt).endsAt, draft.endsAt);
+  assert.equal(moveRecurringAllDayDraftStart(eventEditTargetForEvent(event), draft, moved.startsAt).endsAt, draft.endsAt);
+});
+
+test('all-day draft movement preserves source-zone wall time across DST and leaves same-day edits alone', async () => {
+  const { moveRecurringAllDayDraftStart } = await import('../src/lib/event-edit-draft.ts');
+  const event = { ...sourceEvent, all_day: true, recurrence_rule: { version: 1 as const, frequency: 'weekly' as const, interval: 2, days_of_week: [7], time_zone: 'America/New_York' } };
+  const target = eventEditTargetForOccurrence({ occurrence_id: 'event-1:2026-10-18', occurrence_date: '2026-10-18', source_event_id: event.id, source_event: event, title: 'A', description: null, all_day: true, occurrence_starts_at: '2026-10-18T04:00:00Z', occurrence_ends_at: null });
+  const local = (s: string) => toDateInputValue(new Date(s));
+  const draft = { ...sourceDraft, allDay: true, startsAt: local('2026-10-18T00:00:00-04:00'), endsAt: local('2026-10-19T00:00:00-04:00') };
+  assert.equal(moveRecurringAllDayDraftStart(target, draft, local('2026-11-08T00:00:00-05:00')).endsAt, local('2026-11-09T00:00:00-05:00'));
+  assert.equal(moveRecurringAllDayDraftStart(target, draft, local('2026-10-18T02:00:00-04:00')).endsAt, draft.endsAt);
+  assert.equal(moveRecurringAllDayDraftStart(target, draft, '').endsAt, draft.endsAt);
+});

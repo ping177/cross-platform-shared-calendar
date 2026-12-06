@@ -12,6 +12,10 @@ v0.1.21
 
 ## Current status
 
+2026-12-06 — **双周全天改期 RELEASE AUTHORIZED / USER ACCEPTANCE PENDING。** 用户明确授权精确Production数据库函数补丁与配套Git／Vercel发布，替代之前本地限制。函数已应用并独立postflight PASS；仅split正文变更，102函数权限／签名及结构保持。生产配置Build／兼容gate和独立发布审核通过；本次前端实际Source、部署及静态核验见Deployment回执，不预写人工PASS。正式v0.1.21不变，无其他功能扩改。下方LOCAL为历史检查点。
+
+2026-12-06 — **双周全天跨日改期 LOCAL VERIFIED / NOT DEPLOYED，待用户审查。** 用户已批准只移动当前及未来日期、保留全天和历史。前端日期联动＋既有事务split前向补丁本地完成；相关Node81、隔离SQL276＋提醒32、双会话并发2、双浏览器真实隔离RPC6均通过，独立审核无Blocking。边界、遗留全量结果与证据见TESTING首节。无表／权限变更；未Commit／Push／Deploy，真实账号／PWA／Production未验，线上保持，v0.1.21不变。原调查与PWA Branding CLOSED / PASS记录保留。
+
 2026-11-16 — **PWA Branding Update CLOSED / PASS。** 用户已完成手机PWA人工验收，明确确认保留v3为最终图标，验收结果PASS（USER_REPORTED_MOBILE_PWA_ACCEPTANCE=PASS）。验收业务Source为 `947c0a974bff3cfe8b3718446c41d70156b803b0`；v1、v2、v3原图及历史资源保留。正式版本仍v0.1.21，不新增版本任务；本轮仅治理收口，不修改设计、业务或其他功能。下方品牌发布授权／待验收状态为历史检查点。
 
 2026-11-16 — **PWA 品牌图标 v2 FINAL REVIEW PASS / RELEASE AUTHORIZED / MOBILE ACCEPTANCE PENDING。** 用户确认v2原图，原图保持并纳入版本管理，沿用6输出尺寸及内容指纹，仅更新图标引用。Node15／Chrome与WebKit各2轮静态检查／Production配置Build通过，应用主包与发布前正式版相同；安装身份、名称、业务、数据库及通知不变。用户授权Commit／正常Push／既有Vercel Production。实际发布证据见 `/private/tmp/calendar-pwa-branding-v2-release/RELEASE_RECEIPT.md`；v0.1.21不变，停在手机PWA人工验收。
@@ -156,6 +160,12 @@ UI v2 Slice6 = LOCAL PASS / VISUAL PASS：用户已认可四张居中概览卡�
 v0.1.20 CLOSED / PASS及既有Production/PWA历史验收保持。UI v2 Slice2/3为LOCAL PASS / VISUAL PASS；Slice4为LOCAL PASS / VISUAL PROVISIONALLY ACCEPTED。Slice5月视图本地验证与离线视觉验收通过：两条短标题/准确+N、六色圆点与日期浮层，261/261相关测试、build/diff-check、28组四宽度离线检查PASS；用户确认普通月、密集月、空月及浮层满意。已授权本地commit；不代表真实账号、真机、installed PWA或Production验收。Space Color System继续Deferred；真实账号/真机/installed PWA/Production未验收。正式版本仍v0.1.20。
 
 ## Latest completed
+
+2026-12-06 — 完成获授权Production精准split函数前向变更及独立catalog postflight；旧前端／配置兼容核验、生产Build与独立发布审核通过。本次Git／Vercel／公开资产核验实绩集中于Deployment回执，真实PWA验收待用户。
+
+2026-12-06 — 按用户批准范围完成单星期几双周全天「当前及未来」跨日改期及取消／例外映射；修正DST历史碰撞保护，验证拒绝回滚与真正并发冲突。只在隔离本地库测试，未发布，详情见TESTING。下方原调查为历史。
+
+2026-12-06 — 完成普通／重复×全天／定时的控件、保存范围与投影隔离调查。确认现有定时编辑可用、全天转定时属规则限制；当前及未来改开始日期及结束早于开始会被合同拒绝。未擅自改变规则，未关闭为“已修复”。
 
 2026-11-16 — 用户手机PWA验收PASS，确认v3最终图标；本次PWA Branding Update CLOSED / PASS。用户实际确认与发布阶段自动化／静态证据分别记录于TESTING最新节；不扩大为未报告设备或平台的逐项验收。
 
@@ -576,6 +586,10 @@ Slice 2 Aggregate Calendar is implemented under Option A: `all` has no create ac
 
 ## Deployment
 
+2026-12-06 — 用户授权本轮精准Supabase函数＋既有Git→Vercel Production。ximazjhxvmktpcdbypka已实际应用前向split补丁，独立回读新正文MD5 7ea96ba7c6e6bbe036d8fb23209152c3、ACL／结构保持PASS。本轮前端Source、Git／部署状态、不可变URL／正式别名40资源与匿名smoke实绩以 `/private/tmp/calendar-biweekly-release/RELEASE_RECEIPT.md` 为准，不以Git成功推定部署或人工验收成功；失败时保留兼容DB，不盲重放。正式设备验收仍Pending。以下为历史。
+
+2026-12-06 — 双周全天改期只完成本地实现与隔离验证；前向SQL和新前端均未提交或部署，不访问Production，正式服务未改。本地结果不代替线上能力／兼容性核验。以下为既有发布历史。
+
 2026-11-16 — v3验收Source `947c0a974bff3cfe8b3718446c41d70156b803b0` 已成功发布，Vercel部署 `6J9if5hr8XXmkNdw3ebAuET6S1ik`（GitHub Production `7818047239`）。沿用发布阶段40个正式资源HTTP200／哈希匹配及Manifest no-cache证据；本轮用户手机PWA验收PASS并确认v3最终图标。本轮仅docs收口，不主动创建部署或修改配置，历史发布回执见 `/private/tmp/calendar-pwa-branding-v3-release/RELEASE_RECEIPT.md`。以下早期图标发布记录为历史检查点。
 
 2026-11-16 — 本次v2仅经已授权正常Git→Vercel Production发布图标原图／派生资源／引用及必要治理，原no-cache及安装身份配置保持。不操作后端、真实账号或通知订阅；实际Source／部署状态／正式资源哈希及响应头见 `/private/tmp/calendar-pwa-branding-v2-release/RELEASE_RECEIPT.md`，不预写成功，手机验收待用户。
@@ -779,7 +793,7 @@ Notes: Shared Lists Slice 1 backend rollout/postflight and Slices 2–3 Vercel/m
 
 ## Next Action
 
-本次PWA Branding Update已收口，保留v3为最终图标及全部历史原图／资源；不再安排本范围开发或验收，不启动新版本任务。
+本次正式前端部署与公开资源核验成功后，由用户在已登录iPhone PWA关闭旧运行页、重新打开并刷新，验证双周全天日期移动→“修改当前及未来事件”、历史隔离及退出重进。步骤和范围见TESTING最新节；不提前标记真实账号／设备／Realtime验收通过，不自动扩大规则或进入其他任务。
 
 本次获授权发布完成且正式构建核验通过后，由用户在真实 App 验证上一轮本人计划持续显示：退出重进、刷新、已保存草稿恢复、跨设备、历史回顾及双方独立填写；首次／空计划保持空态。Codex 不驱动真实登录会话，不提前标记人工验收通过。
 
@@ -929,6 +943,12 @@ Slice 5 Gate 2已按用户真实Production证据PASS，不要求重复SQL/REST/�
 - `v0.1.9 Shared Tasks` Slice 1/2/3 are CLOSED / PASS: backend applied/postflight verified, frontend deployed through Vercel, Desktop A/B Production acceptance and iPhone smoke passed. At the v0.1.13 closeout, Structured Review / Check-in and Shared Lists were future candidates; v0.1.14/14.1 subsequently closed, and Shared Lists was selected for v0.1.15. Its design is frozen and Slice 1 DB foundation is `CLOSED / PASS` after Production postflight.
 
 ## Handoff Prompt
+
+2026-12-06：用户已明确授权已审核12文件的精准数据库／Commit／Push／Vercel Production发布，替代旧本地限制。Production目标ximazjhxvmktpcdbypka，split新正文7ea96ba7c6e6bbe036d8fb23209152c3已应用及独立postflight PASS，ACL／其余102函数元数据与结构保持；8源码／测试指纹不改。前端生产配置复刻基线主包字节一致，新Build过；本地81／SQL276＋32／并发2／真实隔离browser6及225旧lazy失败证据沿用。查看 `/private/tmp/calendar-biweekly-release/RELEASE_RECEIPT.md` 判断实际Git／Vercel／资源状态，不盲重试DB，不误读下面历史未部署限制。完成正式静态核验后停在用户已登录iPhone PWA人工验收；不替用户操作真实会话，不扩大范围，版本v0.1.21保持。
+
+2026-12-06：双周全天改期LOCAL VERIFIED / NOT DEPLOYED，基线1fcdfab。用户已批准仅本地实施；前端结束联动、split前向SQL／canonical、回归测试及治理已完成。相关Node81；隔离SQL276＋提醒32；真正双会话2；Chrome／WebKit真实隔离RPC6及原合成回归30；构建通过，独立审核无Blocking。仅新跨日路径跨度≥13日保守拒绝，详情／全量遗留见TESTING首节。工作树未提交，保留原调查文档；不Commit／Push／Deploy、不连远端／真实数据。下一步用户审查后单独决定启用授权；真实账号／Realtime／手机PWA未验，不直接要求连接Production测试。下方原调查／旧交接均为历史。
+
+2026-12-06：重复事件编辑独立调查，基线1fcdfab／初始clean。Node54、真实日历卡片→EventSheet合成浏览器30项通过。日期时间输入未禁用，重复实例全天开关及两个scope写字段受既有合同限制；未来范围不能改起始日期。全天改时刻仍显示全天。尚未完全还原用户原始操作；不将规则限制擅自改为新功能。业务／SQL未改，仅治理记录，待用户决定是否扩展当前及未来的全天→定时。不Commit／Push／Deploy，不操作真实账号或其他项目，手机／真实后端未验，旧回顾／品牌任务状态保持。证据 `/private/tmp/calendar-recurring-time-investigation/`。下方为历史。
 
 2026-11-16：PWA Branding Update CLOSED / PASS。用户已完成手机PWA人工验收并确认保留v3，USER_REPORTED_MOBILE_PWA_ACCEPTANCE=PASS；已验收业务Source为947c0a9。v1／v2／v3原图和全部历史资源保留，名称／安装身份／业务／数据库／通知不变。本轮只提交治理文档，不重跑已通过测试、不改图标或功能、不新增版本任务。不得将本次手机验收推断为用户未明确报告的平台／设备逐项PASS，其他模块原验收状态保持。下方为历史。
 

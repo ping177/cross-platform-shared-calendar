@@ -42,7 +42,7 @@ import { validHomeEventSnapshot, validHomeTaskSnapshot, type HomeEventSnapshot, 
 import { HomePage } from './components/HomePage';
 import { calendarSpaces, spaceLabel, validCalendarFilter, type CalendarFilter } from './lib/aggregate-calendar';
 import { listCurrentSpaces } from './lib/current-spaces';
-import { draftFromEditTarget, type EventDraft } from './lib/event-edit-draft';
+import { draftFromEditTarget, moveRecurringAllDayDraftStart, type EventDraft } from './lib/event-edit-draft';
 import {
   buildEventUpdatePayload,
   deleteMutationRoute,
@@ -1645,11 +1645,10 @@ export function EventSheet({
   }
 
   function updateStart(value: string) {
-    setDraft((currentDraft) => ({
-      ...currentDraft,
-      startsAt: value,
-      endsAt: !event && !endManuallyEdited && value ? toDateInputValue(addHours(new Date(value), 1)) : currentDraft.endsAt,
-    }));
+    setDraft((currentDraft) => {
+      const moved = moveRecurringAllDayDraftStart(target, currentDraft, value);
+      return { ...moved, endsAt: !event && !endManuallyEdited && value ? toDateInputValue(addHours(new Date(value), 1)) : moved.endsAt };
+    });
   }
 
   function updateEnd(value: string) {
@@ -1919,6 +1918,7 @@ export function EventSheet({
           {editUi.isRecurringOccurrenceEdit ? (
             <p className="rounded-lg bg-teal/10 px-4 py-3 text-sm font-semibold text-teal">
               修改或删除时，可选择仅影响当前事件，或影响当前及未来事件。
+              {draft.allDay && draft.recurrence.frequency === 'weekly' && draft.recurrence.interval === 2 && draft.recurrence.days_of_week.length === 1 && <span className="mt-2 block">双周全天日程可将当前及未来整体改期；过去的日程保持不变。已有结束边界、后续独立变更或日期冲突时将无法保存。</span>}
             </p>
           ) : null}
           <Field label="标题">

@@ -1,5 +1,57 @@
 # Testing
 
+## 2026-12-06 — 双周全天改期 Production环境对齐与发布
+
+用户本轮明确授权精确函数补丁、Commit／Push及Production前端，替代此前“不部署”；直接发布、自动核验后再由用户正式PWA验收的次序来自此次明确指令。未操作真实登录态或执行Production测试数据写入。
+
+- **目标／基线PASS**：远端main／本地main／Production部署Source均1fcdfab；既有Vercel Production Git集成成功记录7818552504、部署7A8t2c15n7pwsPywE5oNQki7Y7dE。正式域名public bundle、CLI linked ref、项目元数据均指向ximazjhxvmktpcdbypka（cross-platform-shared-calendar／ACTIVE_HEALTHY）。
+- **数据库PASS（实际执行并独立回读）**：原patchSHA256 `5a82f8d09cbbebb8ef5e7667740d4804c0a5d77decf64f28bde0617f71a7f0dc`，仅替换既有split函数。旧正文5cda7e42d3ae26362e6d46a52b884c9f与HEAD只差精确行换行，四关联函数正文逐字一致。事务内前／后guard及事务后独立catalog readback确认新正文MD5 `7ea96ba7c6e6bbe036d8fb23209152c3`；102个public函数owner／签名／ACL／config及其他body不变，public结构／RLS／策略／索引指纹保持。不执行业务RPC探针，不查业务行。
+- **前端兼容／构建PASS**：旧源码＋已公开Production配置复刻主包与正式版逐字一致；envFile:false，同配置新源码TypeScript／Build通过。仅保留已公开Supabase／VAPID／账号注销模式配置，不读私密凭据。官方npm生产audit0（原镜像audit404后仅命令行选择官方registry，不改配置／依赖）。新前端仍调用同save_event_edit签名；旧前端可读新段／映射例外，原同日分支保持。
+- **发布实绩**：Git Source、Vercel Production成功／正式别名及不可变资源核验结果见 `/private/tmp/calendar-biweekly-release/RELEASE_RECEIPT.md` 与同目录JSON证据。发布计划只通过既有Git集成，不新增Vercel项目／环境／Edge或调度。Production实际验收不预写PASS。
+- **回退边界**：旧前端不可变部署为https://cross-platform-shared-calendar-5fyzd2txf-ping178.vercel.app／Source1fcdfab；前端故障可回旧前端并保留兼容DB。不恢复旧事件内容或删除新段；如DB需纠正，另行审核精确前向补丁并保留实际ACL。
+- **用户下一步（正式前端核验成功后）**：iPhone已登录PWA先保存草稿，关闭旧页面／从后台退出PWA再打开并刷新；打开符合条件的单星期几双周全天事件，保留全天，将11/23改为11/30（或相同向后7日场景），选择“修改当前及未来事件”。确认后续每14日、新日期之前历史不变；退出重进／刷新核对。若原有未来取消或单次内容，再核对仍跟随对应实例。无需清站点数据或重新订阅通知。真实账号、双人Realtime及设备操作均由用户执行，Codex仅匿名静态smoke。
+
+下方LOCAL／NOT DEPLOYED为此前检查点，按本节及实际回执区分已应用部分；≥13日保守拒绝及225项已知React替身遗留保持。
+
+## 2026-12-06 — 双周全天跨日改期本地验证
+
+用户确认只改日期、保持全天，并授权本地最小实施。以下新结果取代下方调查阶段的待决定状态；下方原始调查记录不删除。基线main `1fcdfab11e1ddee339b5f2509e8e56f469d6a74d`，保留调查时已有三份治理文档改动；不连接Production、读取真实数据或登录会话；未主动打开或输出环境文件／凭据。新夹具和构建均envFile:false；既有全量测试部分Vite实例保留默认环境加载，不能将其记为全流程绝不读取.env，未查看或输出变量值。
+
+| 验证 | 结果／证据 |
+| --- | --- |
+| Node相关 | 81/81：`node --test tests/event-edit-ui.test.ts tests/event-edit-draft.test.ts tests/event-edit-mutation.test.ts tests/event-edit-target.test.ts tests/recurrence.test.ts tests/event-reminder.test.ts tests/recurring-reminders.test.ts tests/reminder-ledger.test.ts tests/supabase-schema-recurrence.test.ts tests/supabase-schema-reminder.test.ts`；`/private/tmp/biweekly-final-focused.log` |
+| 真实隔离PostgreSQL | `python3 -B supabase/tests/biweekly_reschedule_local.py`：HEAD canonical＋前向patch升级／修改后canonical新建，各46项新断言＋系列30＋协作62，276/276。另各一路真实双会话共2/2，首保存事务持锁、确认第二会话阻塞，再提交；第二会话40001拒绝、唯一新段及历史边界正确。fresh／patch函数定义完全一致。`/private/tmp/biweekly-final-db.log` |
+| 既有提醒SQL | 升级隔离库运行 `2026-09-22-v0.1.8-slice3-recurrence-reminders.test.sql`，32/32，含停用订阅、成员退出、时效及去重；`/private/tmp/biweekly-reminder-db.log`。未调用外部推送服务 |
+| 浏览器真实写边界 | `node /private/tmp/calendar-fortnight-browser/run.mjs`，WebKit／Chrome各3共6/6；真实CurrentSpaceApp→EventCard→EventSheet→保存范围→隔离库save_event_edit，以模拟authenticated身份验证整周／换星期改期、仅本次回归、前端2天长度跟随、历史不变、取消映射、单次内容／偏移保留。`/private/tmp/calendar-fortnight-browser/final-run.log`、results.json |
+| 原编辑回归 | 前端源码未再变化，沿用本轮修复后的普通全天／定时、重复同日编辑、两scope及校验30/30合成浏览器结果，`/private/tmp/calendar-fortnight-regression-browser.log`；该边界是模型，不冒称数据库验证 |
+| 构建／检查 | `npm run build -- --config /private/tmp/calendar-fortnight-vite.config.mjs`（继承项目config，envFile:false）、`git diff --check`通过；`/private/tmp/calendar-fortnight-build.log`。既有大包／Browserslist提示不扩修 |
+
+**全量Node**：`node --test tests/*.test.ts` 最终1108项，883通过、225失败（`/private/tmp/biweekly-final-node-verified.log`）；225项失败均为既有React替身 `TypeError: __vite_ssr_import_1__.lazy is not a function`，不在本轮修复。首轮还暴露一项本次造成的过时schema静态断言（原断言要求直接复制source规则；现使用仅更新星期的新rule）；已同步断言并由真实SQL验证时区／提醒继承，最终没有额外失败。未跳过或停用测试。
+
+覆盖用户例子11/23→11/30、12/7→12/14、12/21→12/28；保留全天、双周和历史；源时区纽约跨DST例外当地时刻／内容保持，会话时区特意设Pacific/Auckland；DST历史25小时持续导致覆盖次日的反例已RED→GREEN。测试还覆盖未来取消／override／选中override吸收、缺失及null end、换星期、向前安全间隙、历史实际显示碰撞、例外互撞、长跨度、截止／后续分段／其他重复规则／定时／取消目标／非候选key拒绝、陈旧版本与无权访问；拒绝后child／cutoff／原例外均回滚。
+
+**范围与限制**：只扩展单星期几、每两周、全天、无截止且无后续独立分段。仅新跨日分支保守拒绝基线绝对时长或当地日期跨度≥13天、例外当地日期跨度≥13天；不改变原同日／仅本次／普通编辑规则。结束日期按源时区日历天数联动，空值不填造。提醒类型／时区继承，新段schedule marker更新，原claim与完整唯一键（含due_at、subscription_id）去重保持。无表／RLS／ACL变更。
+
+**未验收／正式启用**：真实账号、双人Realtime、iPhone／Android／安装PWA及Production均未验证，线上未改。当前不得让用户把新本地前端连Production验收：需另行授权发布，先核验目标后端能力与兼容性，审核并部署前向SQL／postflight，再按项目gate安排新前端真实用户验收与后续Git／Vercel发布。本轮无Commit／Push／Deploy。隔离测试只用Docker unix socket及唯一biweekly_*数据库，结束即drop，未修改本机既有业务库；最终无biweekly_*隔离数据库残留、无5175监听，本任务启动的本地DB容器已停止（不删容器／卷）；Docker Desktop保留。临时夹具在/private/tmp，无新增依赖。
+
+## 2026-12-06 — 重复事件时间编辑：本地调查证据
+
+基线1fcdfab、工作区初始干净。调查不改业务代码／数据结构／权限／重复规则；未访问真实登录态或Production。以下是合成运行结果与仓库合同，不将模型RPC响应记作真实数据库PASS。
+
+| 操作 | 实际前端／合成结果与合同 |
+| --- | --- |
+| 普通事件（全天／定时）改日期或切换全天 | 控件启用；模拟save_event_edit(event)保存成功 |
+| 重复事件（全天／定时）打开编辑 | 日期时间输入启用；全天开关禁用；仅有“仅修改当前事件”“修改当前及未来事件”两个范围，没有全系列编辑入口 |
+| 指定时间重复事件在原日期改时刻 | 两范围均成功；仅本次不改其他实例，当前及未来不改之前日期（真实投影＋合成写模型） |
+| 全天重复事件只改时刻 | 两范围均保持all_day=true，卡片仍显示“全天”；不是全天转定时 |
+| 重复事件改日期 | 仅本次可形成跨日override；当前及未来受SQL同日锚点限制，模型拒绝并保留草稿／原数据 |
+| 开始改到已有结束之后 | 编辑态不自动移动结束，模型校验拒绝；不是输入控件禁用 |
+
+- **Node54/54 PASS**：`node --test tests/event-edit-ui.test.ts tests/event-edit-draft.test.ts tests/event-edit-mutation.test.ts tests/event-edit-target.test.ts tests/recurrence.test.ts tests/event-reminder.test.ts`。
+- **WebKit／Chrome30/30 PASS（各15）**：`node /private/tmp/calendar-recurring-time-investigation/run.mjs`。真实CurrentSpaceApp／EventCard／EventSheet／范围选择与真实recurrence投影，canonical读取hook及RPC为合成边界。RPC严格选择当前事件ID／scheduled key，检查only-this其他日期不变和this-and-future之前日期不变。包含四种类型控件、改时刻／日期、普通全天转换、结束校验。所有请求拦截到127.0.0.1:5175，不发真实API。结果results.json、browser.log，脚本／夹具／截图同目录。未增加仓库测试或依赖。
+- **静态合同证据**：`src/lib/event-edit-ui.ts`禁用实例all_day；`src/lib/event-edit-mutation.ts`不发all_day；`supabase/patches/2026-10-15-event-collaboration.sql`限制两范围内容字段；`supabase/schema.sql` split校验all_day继承及同日开始。规格RECURRENCE_SERIES_EDITING_DESIGN §A／§C注明该限制；§B“全系列段”是设计说明，不是当前卡片已提供入口。未执行SQL集成测试或查询线上catalog。
+- 本轮仅治理编辑，`git diff --check` PASS；未修改业务，不运行npm run build或无关全量（225项既有React替身失败保持）。不宣称已完全复现用户原始操作，不把浏览器模拟当真机PASS。需要重新定义规则才能开放全天重复事件转定时，等待用户决定；不请求真实账号／手机PWA验收，不Commit／Push／Deploy。
+
 ## 2026-11-16 — PWA Branding Update 手机PWA验收 CLOSED / PASS
 
 - **用户实际验收PASS**：用户明确报告“已完成手机PWA人工验收，确认保留v3作为最终图标，验收结果PASS”。记录 `USER_REPORTED_MOBILE_PWA_ACCEPTANCE=PASS`，据此关闭本次图标优化。未细分报告的iOS／Android、设备或具体场景不单独补记PASS；此结论不替代其他模块的验收。

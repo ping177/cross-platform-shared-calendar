@@ -1,5 +1,30 @@
 # Development Log
 
+## 2026-12-06 — 双周全天改期 Production发布授权／数据库已核验
+
+- 用户明确要求“直接部署”，本轮授权精确Production函数补丁及配套Commit／Push／Vercel，替代之前仅本地限制；按此次明确指令，在正式前端核验后由用户自行PWA验收，不驱动真实登录。范围仍仅已审核12文件，8份实现／测试指纹保持，未增加功能或新版本。
+- main／远端／既有Production基线均1fcdfab。CLI项目名、linked ref、正式公开bundle目标一致为ximazjhxvmktpcdbypka。相关四函数正文等于HEAD；旧split仅一处换行差异，实际MD5 5cda7e42d3ae26362e6d46a52b884c9f。独立发布审核通过。
+- 已执行一次带事务前后严格catalog guard的原前向函数补丁，独立回读新bodyMD5 `7ea96ba7c6e6bbe036d8fb23209152c3` PASS。102个public函数的签名／ACL／owner／config及其余body、public结构／RLS／策略／索引均保持；无表、其他函数或权限修改，无业务记录读取／测试写入。
+- 旧源码以线上已公开配置复刻主包逐字节一致；同配置新源码TypeScript／Production Build PASS，envFile:false。官方npm生产audit零漏洞（原镜像不支持audit接口，未改配置）；保留已有bundle／Browserslist提示。本地既有通过证据及225项lazy遗留不重跑。
+- 前端经既有Git→Vercel Production；具体Source／部署／40静态资源哈希／匿名smoke／post-push freshness实绩以 `/private/tmp/calendar-biweekly-release/RELEASE_RECEIPT.md` 为准，不预写成功。回退基线1fcdfab／7A8t2c15n7pwsPywE5oNQki7Y7dE；前端失败时可保留兼容后端，不回写用户记录，数据库修正须审核后前向处理。真实账号／双人Realtime／手机PWA仍待用户验收。下方LOCAL／未授权记录为历史检查点。
+
+## 2026-12-06 — 双周全天「当前及未来」跨日改期（LOCAL VERIFIED / NOT DEPLOYED）
+
+- 用户澄清目标为改日期、保持全天，并批准最小规则扩展；原调查保留如下，仅代表当时合同。根因是 `split_recurring_event` 限制新起点必须同日，且编辑态结束日期不跟随，导致跨周保存被拒，日期控件本身未禁用。
+- 前端复用源规则时区与日历日期工具，同步移动结束日期、保留长度及空值；补充能力／拒绝边界提示。后端仅以新前向补丁替换既有split函数并同步canonical：单星期几／双周／全天／无截止及后续独立分段；旧scheduled key切历史，新段按新日期重新锚定，取消与单次内容／相对日期偏移原子迁移，缺失／null字段保持。
+- 不可映射、历史或例外重叠、已取消切分目标及超范围规则明确拒绝且回滚。独立审核发现跨夏令时的历史绝对时长可能多覆盖一日，已先补真实SQL反例RED，再按现有投影的绝对时长修正GREEN。仅新跨日分支保守拒绝基线绝对时长或当地日期跨度≥13天、例外当地日期跨度≥13天；不为复杂长跨度重做重复引擎。
+- 实测：相关Node81/81；隔离PostgreSQL新建／升级各46新断言＋92既有断言共276，通过；真正双会话竞争各一路，通过（阻塞后40001、只一个child、历史正确）；额外既有提醒32/32通过（含停用订阅、过期／权限／去重），函数定义fresh／patch一致。Chrome／WebKit实际卡片→表单→范围→真实隔离RPC各3例共6/6；沿用未变前端普通／同日等30/30合成浏览器结果。TypeScript／Build通过（envFile:false，不读取.env；既有bundle／Browserslist提示保持）。全量Node1108项：883通过、225项均为已知React替身lazy失败，无新增失败，不扩修。首轮本次过时schema静态断言已同步并通过。
+- 独立只读审核未见Blocking；提醒完整唯一键含due_at与subscription_id，沿用同key不重发，不修改提醒代码／账本。无表、RLS、ACL、依赖、账号或其他模块改动，未读取真实业务数据、未主动打开或输出凭据；既有全量Vite测试默认环境加载边界见TESTING。无Commit／Push／Deploy。测试仅唯一临时数据库及模拟用户；证据路径与正式启用门禁见TESTING。本地HEAD仍1fcdfab，正式版本v0.1.21及线上保持。
+
+## 2026-12-06 — 重复事件时间编辑调查（仅本地，规则扩展待决定）
+
+- 独立处理用户“编辑重复事件时间不允许，可能与全天有关”的反馈，不接续旧回顾或其他项目。基线main／HEAD为1fcdfab，初始工作区干净；无真实账号、Production、数据或环境文件操作。
+- 从实际日历卡片→CurrentSpaceApp.openEvent→EventSheet→修改范围→合成RPC复现。开始／结束datetime-local未禁用；重复实例的全天开关由eventEditUiState主动禁用，两个现有范围（only-this／this-and-future）均如此。两个实例编辑范围的save_event_edit只接受title／description／starts_at／ends_at；split_recurring_event继承source.all_day并要求开始日期等于选中实例日期，属于既有产品及后端合同，不是单纯前端误禁用。
+- 已有指定时间的重复事件可在原日期改时刻，普通事件可切换全天状态及改日期。仅本次可移动日期；当前及未来跨日期按现有SQL合同被拒绝。全天实例即使写入新时刻，all_day仍为true，日历按formatTime继续显示“全天”，不能据此声称已转定时。开始晚于已有结束的提交也会被校验拒绝；编辑已有事件时结束时间不会自动跟随开始调整。界面“当前仅此事件”提示与两个范围都受限的实际合同存在解释不清，但未擅自改规则或补造转换能力。
+- Chrome／WebKit各15项（共30/30）合成检查通过，涵盖实际卡片入口、四种普通／重复×全天／定时组合、两范围改时刻／日期、普通事件全天转换、结束早于开始。使用真实前端投影验证：only-this仅改变指定scheduled key，this-and-future保留之前日期、仅影响当前及以后；范围及校验的RPC是根据仓库SQL建立的模型，不等于真实数据库／RLS验收。
+- 相关Node54/54通过：event-edit-ui／draft／mutation／target、recurrence、event-reminder。证据、临时夹具与截图在 `/private/tmp/calendar-recurring-time-investigation/`；全部浏览器请求拦截在127.0.0.1:5175，读取／写入模拟数据，不连接Supabase。Vite离线夹具编译通过；旧CJS／Browserslist提示未处理，未装依赖。业务未改，不跑全量、npm run build或真实PWA验收；既有225项遗留不扩修。
+- 结论：目前未发现可直接解除禁用的前端逻辑缺陷；与用户描述最吻合的场景是已知全天转换限制，用户原始操作／错误尚不能完全还原。按任务边界不改业务、SQL、权限或重复规则，仅更新DEVLOG／TESTING／PROJECT_STATE。若需支持全天重复事件转定时，建议先单独决定“当前及未来”转换语义，再评审写入与提醒兼容；本轮不实施、不Commit／Push／Deploy。真机／真实后端未验证，不请求实际登录验收。
+
 ## 2026-11-16 — PWA Branding Update CLOSED / PASS
 
 - 用户已完成手机PWA人工验收，明确确认保留v3作为最终图标，验收结果PASS；记录为 `USER_REPORTED_MOBILE_PWA_ACCEPTANCE=PASS`。仅记录用户报告的手机PWA范围，不补写未明确报告的平台、设备或逐项场景PASS。
