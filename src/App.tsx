@@ -1915,12 +1915,6 @@ export function EventSheet({
           </div>
         ) : (
           <form id="event-sheet-form" className="mt-5 space-y-4" onSubmit={save}>
-          {editUi.isRecurringOccurrenceEdit ? (
-            <p className="rounded-lg bg-teal/10 px-4 py-3 text-sm font-semibold text-teal">
-              修改或删除时，可选择仅影响当前事件，或影响当前及未来事件。
-              {draft.allDay && draft.recurrence.frequency === 'weekly' && draft.recurrence.interval === 2 && draft.recurrence.days_of_week.length === 1 && <span className="mt-2 block">双周全天日程可将当前及未来整体改期；过去的日程保持不变。已有结束边界、后续独立变更或日期冲突时将无法保存。</span>}
-            </p>
-          ) : null}
           <Field label="标题">
             <input className="w-full rounded-lg border border-ink/15 px-4 py-3 outline-none focus:border-teal" required value={draft.title} onChange={(inputEvent) => setDraft({ ...draft, title: inputEvent.target.value })} />
           </Field>

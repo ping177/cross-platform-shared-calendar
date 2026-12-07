@@ -1,5 +1,12 @@
 # Development Log
 
+## 2026-12-07 — 重复事件编辑静态说明框移除（前端发布授权）
+
+- 用户已在iPhone实际页面确认双周全天改期能够修改并保存，记录 USER_REPORTED_IPHONE_RESCHEDULE_SAVE=PASS；不扩大为其他设备、Realtime或所有边界验收通过。
+- 本次仅删除App.tsx内以“修改或删除时”及“双周全天日程”开头的整块浅绿色静态说明（6行）。上方归属提示、编辑范围选择、真实报错、保存／改期规则及数据库源码不改。
+- 用户后续选择“测试通过后就上线”，明确授权仅此UI改动的Commit／Push／既有Git→Vercel前端发布，替代最初本地限制。远端／正式公开构建基线463088c一致，旧源码生产配置复刻主包逐字节一致；Node26/26、离线Chrome／WebKit30/30、TypeScript／生产Build／精确diff检查通过。首次WebKit沙箱启动失败，使用现有浏览器正常权限重跑通过；无新增依赖，不重跑数据库或无关全量。
+- 修改文件仅App.tsx、DEVLOG／TESTING／PROJECT_STATE。生产实际提交／部署／正式40资源SHA256／说明移除和归属保留证据见 `/private/tmp/calendar-event-help-release/RELEASE_RECEIPT.md`。新UI视觉仍待用户刷新查看，不操作真实会话或数据库；沿用既有构建提示及225项无关遗留。
+
 ## 2026-12-06 — 双周全天改期 Production发布授权／数据库已核验
 
 - 用户明确要求“直接部署”，本轮授权精确Production函数补丁及配套Commit／Push／Vercel，替代之前仅本地限制；按此次明确指令，在正式前端核验后由用户自行PWA验收，不驱动真实登录。范围仍仅已审核12文件，8份实现／测试指纹保持，未增加功能或新版本。

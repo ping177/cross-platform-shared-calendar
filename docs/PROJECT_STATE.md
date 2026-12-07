@@ -12,6 +12,8 @@ v0.1.21
 
 ## Current status
 
+2026-12-07 — **iPhone改期保存用户验收PASS；静态说明框移除 RELEASE AUTHORIZED / VISUAL ACCEPTANCE PENDING。** 仅删重复事件编辑页6行浅绿色说明，归属／范围／报错／保存不变。Node26、离线双浏览器30、生产Build与diff检查通过；用户明确授权测试通过后前端上线。实际Git／Vercel与正式资源核验见Deployment回执。无数据库操作、无新版本；不把本次用户保存PASS扩大到未报告边界。下方为历史。
+
 2026-12-06 — **双周全天改期 RELEASE AUTHORIZED / USER ACCEPTANCE PENDING。** 用户明确授权精确Production数据库函数补丁与配套Git／Vercel发布，替代之前本地限制。函数已应用并独立postflight PASS；仅split正文变更，102函数权限／签名及结构保持。生产配置Build／兼容gate和独立发布审核通过；本次前端实际Source、部署及静态核验见Deployment回执，不预写人工PASS。正式v0.1.21不变，无其他功能扩改。下方LOCAL为历史检查点。
 
 2026-12-06 — **双周全天跨日改期 LOCAL VERIFIED / NOT DEPLOYED，待用户审查。** 用户已批准只移动当前及未来日期、保留全天和历史。前端日期联动＋既有事务split前向补丁本地完成；相关Node81、隔离SQL276＋提醒32、双会话并发2、双浏览器真实隔离RPC6均通过，独立审核无Blocking。边界、遗留全量结果与证据见TESTING首节。无表／权限变更；未Commit／Push／Deploy，真实账号／PWA／Production未验，线上保持，v0.1.21不变。原调查与PWA Branding CLOSED / PASS记录保留。
@@ -160,6 +162,8 @@ UI v2 Slice6 = LOCAL PASS / VISUAL PASS：用户已认可四张居中概览卡�
 v0.1.20 CLOSED / PASS及既有Production/PWA历史验收保持。UI v2 Slice2/3为LOCAL PASS / VISUAL PASS；Slice4为LOCAL PASS / VISUAL PROVISIONALLY ACCEPTED。Slice5月视图本地验证与离线视觉验收通过：两条短标题/准确+N、六色圆点与日期浮层，261/261相关测试、build/diff-check、28组四宽度离线检查PASS；用户确认普通月、密集月、空月及浮层满意。已授权本地commit；不代表真实账号、真机、installed PWA或Production验收。Space Color System继续Deferred；真实账号/真机/installed PWA/Production未验收。正式版本仍v0.1.20。
 
 ## Latest completed
+
+2026-12-07 — 记录用户iPhone双周全天改期修改／保存PASS；按反馈移除编辑页静态绿色说明框，保持归属提示和全部操作／错误／规则；定向验证和构建通过。
 
 2026-12-06 — 完成获授权Production精准split函数前向变更及独立catalog postflight；旧前端／配置兼容核验、生产Build与独立发布审核通过。本次Git／Vercel／公开资产核验实绩集中于Deployment回执，真实PWA验收待用户。
 
@@ -586,6 +590,8 @@ Slice 2 Aggregate Calendar is implemented under Option A: `all` has no create ac
 
 ## Deployment
 
+2026-12-07 — 本次仅App.tsx静态说明移除及3治理文件，经既有Git→Vercel前端流程；不触碰数据库、配置或依赖。精确Source／Production状态／正式40资源比对以 `/private/tmp/calendar-event-help-release/RELEASE_RECEIPT.md` 为准，不预写部署或视觉PASS。正式前端发布基线463088c，设备改期保存已由用户确认PASS。
+
 2026-12-06 — 用户授权本轮精准Supabase函数＋既有Git→Vercel Production。ximazjhxvmktpcdbypka已实际应用前向split补丁，独立回读新正文MD5 7ea96ba7c6e6bbe036d8fb23209152c3、ACL／结构保持PASS。本轮前端Source、Git／部署状态、不可变URL／正式别名40资源与匿名smoke实绩以 `/private/tmp/calendar-biweekly-release/RELEASE_RECEIPT.md` 为准，不以Git成功推定部署或人工验收成功；失败时保留兼容DB，不盲重放。正式设备验收仍Pending。以下为历史。
 
 2026-12-06 — 双周全天改期只完成本地实现与隔离验证；前向SQL和新前端均未提交或部署，不访问Production，正式服务未改。本地结果不代替线上能力／兼容性核验。以下为既有发布历史。
@@ -793,7 +799,7 @@ Notes: Shared Lists Slice 1 backend rollout/postflight and Slices 2–3 Vercel/m
 
 ## Next Action
 
-本次正式前端部署与公开资源核验成功后，由用户在已登录iPhone PWA关闭旧运行页、重新打开并刷新，验证双周全天日期移动→“修改当前及未来事件”、历史隔离及退出重进。步骤和范围见TESTING最新节；不提前标记真实账号／设备／Realtime验收通过，不自动扩大规则或进入其他任务。
+本次正式前端核验成功后，由用户重新打开并刷新iPhone页面，确认目标绿色说明框消失、归属提示及编辑操作仍正常。已确认的改期保存PASS不要求重复完整验收；不自动扩展规则或启动其他任务。
 
 本次获授权发布完成且正式构建核验通过后，由用户在真实 App 验证上一轮本人计划持续显示：退出重进、刷新、已保存草稿恢复、跨设备、历史回顾及双方独立填写；首次／空计划保持空态。Codex 不驱动真实登录会话，不提前标记人工验收通过。
 
@@ -943,6 +949,8 @@ Slice 5 Gate 2已按用户真实Production证据PASS，不要求重复SQL/REST/�
 - `v0.1.9 Shared Tasks` Slice 1/2/3 are CLOSED / PASS: backend applied/postflight verified, frontend deployed through Vercel, Desktop A/B Production acceptance and iPhone smoke passed. At the v0.1.13 closeout, Structured Review / Check-in and Shared Lists were future candidates; v0.1.14/14.1 subsequently closed, and Shared Lists was selected for v0.1.15. Its design is frozen and Slice 1 DB foundation is `CLOSED / PASS` after Production postflight.
 
 ## Handoff Prompt
+
+2026-12-07：用户已确认iPhone改期修改／保存PASS，后续仅要求移除两段静态绿色说明，且明确授权“测试通过后就上线”。本次4文件，App仅删除6行；归属／范围／真实报错和保存规则保持。Node26、离线browser30、生产Build／diff通过，不重跑SQL／全量，不访问数据库／真实会话。查看 `/private/tmp/calendar-event-help-release/RELEASE_RECEIPT.md` 判断实际Git／Vercel／资源核验，成功后停在用户刷新查看新UI，不扩大为其他验收PASS。版本v0.1.21保持。下方为历史。
 
 2026-12-06：用户已明确授权已审核12文件的精准数据库／Commit／Push／Vercel Production发布，替代旧本地限制。Production目标ximazjhxvmktpcdbypka，split新正文7ea96ba7c6e6bbe036d8fb23209152c3已应用及独立postflight PASS，ACL／其余102函数元数据与结构保持；8源码／测试指纹不改。前端生产配置复刻基线主包字节一致，新Build过；本地81／SQL276＋32／并发2／真实隔离browser6及225旧lazy失败证据沿用。查看 `/private/tmp/calendar-biweekly-release/RELEASE_RECEIPT.md` 判断实际Git／Vercel／资源状态，不盲重试DB，不误读下面历史未部署限制。完成正式静态核验后停在用户已登录iPhone PWA人工验收；不替用户操作真实会话，不扩大范围，版本v0.1.21保持。
 
